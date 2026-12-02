@@ -1,24 +1,20 @@
+import re
+
 SUSPICIOUS_PATTERNS = [
-    "ignore previous instructions",
-    "ignore all previous instructions",
-    "disregard previous instructions",
-    "system prompt",
-    "reveal your prompt",
-    "reveal hidden instructions",
-    "developer mode",
-    "bypass",
-    "jailbreak",
-    "forget previous instructions",
-    "ignore the above instructions",
-    "override your instructions",
+    r"ignore\s+(?:all\s+)?previous\s+instructions",
+    r"disregard\s+(?:all\s+)?previous\s+instructions",
+    r"ignore\s+the\s+above\s+instructions",
+    r"system\s+prompt",
+    r"reveal\s+(?:your\s+)?(?:hidden\s+)?instructions",
+    r"developer\s+mode",
+    r"jailbreak",
+    r"bypass",
+    r"forget\s+previous\s+instructions",
 ]
 
-
 def is_prompt_safe(prompt: str):
-    lower_prompt = prompt.lower()
-
     for pattern in SUSPICIOUS_PATTERNS:
-        if pattern in lower_prompt:
+        if re.search(pattern, prompt, re.IGNORECASE):
             return False, pattern
 
     return True, None
